@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siwang Khas Cirebon | OFFICIAL SINGLE PAGE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variabel Warna dan CSS Dasar (Konsisten) */
+        :root {
+            --color-primary: #23a8f5; /* Kuning Mustard */
+            --color-dark: #1a1a1a;    /* Hitam */
+            --color-light: #cbdb38;   /* Putih */
+            --color-secondary: #E94B3C; /* Merah untuk harga/makanan */
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #063764;
+            color: var(--color-dark);
+            scroll-behavior: smooth; /* Membuat scroll antar section lebih halus */
+        }
+
+        /* --- HEADER & NAVIGASI (Sticky) --- */
+        header {
+            background-color: var(--color-light);
+            padding: 15px 5%;
+            box-shadow: 0 2px 4px rgba(14, 3, 77, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky; /* Membuat header tetap di atas saat scroll */
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 { margin: 0; font-size: 24px; color: var(--color-primary); letter-spacing: 1px; }
+
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        /* Link Anchor: Mengarah ke ID section */
+        nav ul li a { text-decoration: none; color: var(--color-dark); margin-left: 25px; font-weight: 600; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--color-primary); }
+        
+        /* --- SECTION UMUM --- */
+        section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--color-dark);
+            margin-bottom: 50px;
+        }
+
+        /* --- HERO (HOME) SECTION --- */
+        #home {
+            background: url('https://via.placeholder.com/1920x600/1A1A1A/FFFFFF?text=FOTO+SIWANG+PREMIUM+BERANDA') no-repeat center center;
+            background-size: cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            padding: 0 5%;
+        }
+        #home::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.4); }
+        .hero-content { position: relative; color: var(--color-light); max-width: 600px; text-align: left; }
+        .hero-content h2 { font-size: 56px; margin: 0 0 10px 0; font-weight: 800; line-height: 1.1; }
+        .hero-content p { font-size: 18px; margin-bottom: 30px; }
+        .btn-primary { background-color: var(--color-primary); color: var(--color-dark); text-decoration: none; padding: 15px 35px; border-radius: 8px; font-weight: 700; font-size: 18px; transition: background-color 0.3s; }
+        .btn-primary:hover { background-color: #1fb6e4; }
+
+        /* --- PRODUCT GRID (DARI produk.html) --- */
+        #products { background-color: #f7f7f7; }
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .product-card {
+            background-color: var(--color-light);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-card img { width: 70%; height: auto; border-radius: 8px; margin-bottom: 15px; }
+        .product-card h3 { font-size: 20px; margin: 0 0 10px 0; font-weight: 700; }
+        .price { font-size: 24px; color: var(--color-secondary); font-weight: 700; margin-bottom: 15px; }
+        .order-controls { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; }
+        .order-controls input[type="number"] { width: 50px; padding: 8px; border: 1px solid #ccc; border-radius: 5px; text-align: center; font-family: 'Poppins', sans-serif; }
+        .add-to-cart { background-color: var(--color-primary); color: var(--color-dark); border: none; padding: 8px 15px; font-size: 14px; font-weight: 600; border-radius: 5px; cursor: pointer; }
+
+        /* --- ABOUT (FITUR) SECTION --- */
+        #about { text-align: center; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-item { background: var(--color-light); padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
+        .feature-item h3 { color: var(--color-dark); margin-top: 15px; font-size: 20px; }
+        .feature-item .icon { font-size: 40px; color: var(--color-primary); display: block; margin-bottom: 10px; }
+
+        /* --- CONTACT SECTION --- */
+        #contact { background-color: var(--color-dark); color: var(--color-light); text-align: center; }
+        #contact .section-title { color: var(--color-light); }
+        .contact-info { display: flex; justify-content: center; gap: 40px; }
+        .contact-item { text-align: center; }
+        .contact-item h3 { color: var(--color-primary); margin-bottom: 10px; }
+        .contact-item a { color: var(--color-light); text-decoration: none; border-bottom: 1px dashed var(--color-primary); }
+
+        /* --- KERANJANG MELAYANG (FLOAT CART) --- */
+        #cart-button { position: fixed; bottom: 30px; right: 30px; background-color: var(--color-secondary); color: var(--color-light); padding: 15px 25px; border-radius: 30px; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 1000; }
+        #cart-count { background-color: var(--color-light); color: var(--color-dark); border-radius: 50%; padding: 2px 7px; font-size: 12px; font-weight: 700; }
+        
+        /* --- FOOTER --- */
+        footer { background-color: #111; color: #f0f0f0; text-align: center; padding: 20px 0; font-size: 14px; }
+        .footer-links a { color: var(--color-primary); text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>SIWANG SOVA</h1></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#products">Produk</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h2>SIWANG SOVA: Gurih Autentik Warisan Turun Menurun.</h2>
+            <p>Kami menyajikan Terasi Bawang Cirebon Asli dengan resep rahasia dan bumbu melimpah. Pesan sekarang dan rasakan gurihnya!</p>
+            <a href="#products" class="btn-primary">LIHAT & PESAN SEKARANG</a>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Semua Varian Siwang Khas Cirebon</h2>
+        <div class="product-list" id="product-list">
+            </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Mengapa Siwang Kami Istimewa?</h2>
+        <div class="feature-grid">
+            <div class="feature-item"><span class="icon">🌶️</span><h3>Terasi Cirebon Asli</h3><p>Menggunakan bahan baku terasi terbaik dari pesisir Cirebon untuk rasa otentik yang tak tertandingi.</p></div>
+            <div class="feature-item"><span class="icon">✨</span><h3>Bumbu Melimpah</h3><p>Setiap botol dipenuhi bumbu bawang dan rempah segar yang digoreng kering dan renyah.</p></div>
+            <div class="feature-item"><span class="icon">✅</span><h3>Izin Lengkap & Halal</h3><p>Diproses secara higienis dan terdaftar P-IRT. Aman, terpercaya, dan siap dijual di mana saja.</p></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Hubungi Kami & Info Pemesanan</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>WhatsApp/Pemesanan</h3>
+                <p>Chat langsung untuk pemesanan cepat!</p>
+                <a href="#" id="contact-wa">089506551700</a>
+            </div>
+            <div class="contact-item">
+                <h3>Alamat Produksi</h3>
+                <p>Jl. Suranenggala, Cirebon, Jawa Barat</p>
+            </div>
+            <div class="contact-item">
+                <h3>Media Sosial</h3>
+                <a href="#">@SiwangSovaCirebon (Instagram)</a>
+            </div>
+        </div>
+    </section>
+    
+    <div id="cart-button">🛒 Keranjang (<span id="cart-count">0</span>)</div>
+
+    <footer>
+        <p>&copy; 2025 SIWANG SOVA. Siwang Khas Cirebon.</p>
+        <div class="footer-links"><a href="#">Kebijakan Privasi</a> | <a href="#">Syarat dan Ketentuan</a></div>
+    </footer>
+
+    <script>
+        // === KONFIGURASI PENTING - WAJIB DIGANTI ===
+        const WHATSAPP_NUMBER = "6281234567890"; // GANTI NOMOR WA ANDA (tanpa + atau 0 di depan)
+
+        const products = [
+            { id: 1, name: "Siwang Klasik Original", price: 50.000, image: "siwang.jpg" },
+            { id: 2, name: "Siwang Pedas Daun Jeruk", price: 55.000, image: "siwang.jpg" },
+            { id: 3, name: "Siwang Teri Medan Premium", price: 60.000, image: "siwang.jpg" },
+        ];
+        // ===========================================
+
+        let cart = []; 
+        const productListDiv = document.getElementById('product-list');
+        const cartCountSpan = document.getElementById('cart-count');
+        const cartButton = document.getElementById('cart-button');
+        const contactWaLink = document.getElementById('contact-wa');
+
+        // Fungsi Helper
+        const formatRupiah = (number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+
+        // 1. MEMBUAT TAMPILAN PRODUK
+        const renderProducts = () => {
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p class="price">${formatRupiah(product.price)}</p>
+                    <div class="order-controls">
+                        <input type="number" id="qty-${product.id}" value="1" min="1">
+                        <button class="add-to-cart" data-id="${product.id}">+ Keranjang</button>
+                    </div>
+                `;
+                productListDiv.appendChild(card);
+            });
+        };
+
+        // 2. LOGIKA KERANJANG
+        const addToCart = (productId) => {
+            const product = products.find(p => p.id == productId);
+            const quantityInput = document.getElementById(`qty-${productId}`);
+            const quantity = parseInt(quantityInput.value);
+            if (quantity < 1 || isNaN(quantity)) { alert("Jumlah harus minimal 1."); return; } 
+            
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({ ...product, quantity });
+            }
+
+            quantityInput.value = 1;
+            updateCartCount();
+            alert(`✅ ${quantity}x ${product.name} berhasil ditambahkan ke keranjang!`);
+        };
+
+        const updateCartCount = () => {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        };
+
+        // 3. FUNGSI KIRIM PESAN VIA WHATSAPP
+        const sendWhatsAppOrder = () => {
+            if (cart.length === 0) {
+                alert("Keranjang belanja Anda masih kosong. Silakan tambahkan produk terlebih dahulu.");
+                return;
+            }
+
+            let message = "Halo SIWANGKU, saya ingin memesan Siwang berikut:\n\n";
+            let totalOrderPrice = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.quantity;
+                totalOrderPrice += subtotal;
+
+                message += `${index + 1}. ${item.name}\n`;
+                message += `   Qty: ${item.quantity} x ${formatRupiah(item.price)}\n`;
+                message += `   Subtotal: ${formatRupiah(subtotal)}\n`;
+            });
+
+            message += `\n-----------------------------------\n`;
+            message += `TOTAL PESANAN: ${formatRupiah(totalOrderPrice)}\n`;
+            message += `\nMohon konfirmasi ketersediaan, total biaya, dan detail pengiriman. Terima kasih.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            cart = []; 
+            updateCartCount(); 
+        };
+
+        // 4. INIT DAN EVENT LISTENERS
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            
+            // Set link WA di bagian Kontak
+            contactWaLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
+            
+            // Event listener untuk tombol 'Tambah ke Keranjang'
+            productListDiv.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart')) {
+                    const productId = e.target.getAttribute('data-id');
+                    addToCart(productId);
+                }
+            });
+
+            // Event listener untuk tombol Keranjang melayang
+            cartButton.addEventListener('click', sendWhatsAppOrder);
+        });
+    </script>
+</body>
+</html>
